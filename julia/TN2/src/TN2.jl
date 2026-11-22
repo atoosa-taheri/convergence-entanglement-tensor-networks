@@ -1,7 +1,22 @@
 
 module TN2
 
+using LinearAlgebra
+
+# Previous functions
 export normalize_state, prob
+
+# State and tensor functions
+export kron_state, coeff_matrix, is_product
+export state_to_tensor, tensor_to_state
+
+# Operator functions
+export X, Y, Z, Id2
+export expect, kron_op
+
+# Include source files
+include("states.jl")
+include("operators.jl")
 
 function normalize_state(α, β)
     state_norm = sqrt(abs2(α) + abs2(β))
@@ -10,7 +25,7 @@ function normalize_state(α, β)
         error("Cannot normalize a zero state")
     end
 
-    return ComplexF64[α / state_norm, β / state_norm]
+     return ComplexF64[α / state_norm, β / state_norm]
 end
 
 function prob(state, basis)
