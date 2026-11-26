@@ -14,9 +14,13 @@ export state_to_tensor, tensor_to_state
 export X, Y, Z, Id2
 export expect, kron_op
 
+# MPS functions
+export MPS, bond_dims, random_mps, to_state
+
 # Include source files
 include("states.jl")
 include("operators.jl")
+include("mps.jl")
 
 function normalize_state(α, β)
     state_norm = sqrt(abs2(α) + abs2(β))
@@ -25,7 +29,7 @@ function normalize_state(α, β)
         error("Cannot normalize a zero state")
     end
 
-     return ComplexF64[α / state_norm, β / state_norm]
+    return ComplexF64[α / state_norm, β / state_norm]
 end
 
 function prob(state, basis)

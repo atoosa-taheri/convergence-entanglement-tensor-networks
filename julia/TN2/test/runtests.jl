@@ -28,3 +28,5 @@ using TN2
     @test_throws ErrorException prob(state, 2)
 
 end
+
+include("test_mps.jl")
