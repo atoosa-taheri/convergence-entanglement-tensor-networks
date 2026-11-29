@@ -14,6 +14,9 @@ export state_to_tensor, tensor_to_state
 export X, Y, Z, Id2
 export expect, kron_op
 
+# Exact Diagonalization functions
+export heisenberg_dense, ed_ground
+
 # MPS functions
 export MPS, bond_dims, random_mps, to_state
 
@@ -21,6 +24,7 @@ export MPS, bond_dims, random_mps, to_state
 include("states.jl")
 include("operators.jl")
 include("mps.jl")
+include("ed_dense.jl")
 
 function normalize_state(α, β)
     state_norm = sqrt(abs2(α) + abs2(β))

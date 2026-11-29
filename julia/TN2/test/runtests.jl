@@ -30,3 +30,5 @@ using TN2
 end
 
 include("test_mps.jl")
+
+include("test_ed_dense.jl")
